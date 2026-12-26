@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#102a2a">
+<title>FishingCamp — Рыбацкий лагерь</title>
+<style>
+:root{color-scheme:dark;--bg:#0b191b;--panel:#142729;--panel2:#1b3534;--line:#31504a;--green:#8bc49a;--gold:#f2c66d;--muted:#a9bfba}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3c39 0,#0b191b 65%);color:#f2f5ee;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 16px 12px;text-align:center;background:#0b191bdc;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+h1{font-size:24px;margin:0;color:var(--green);letter-spacing:.5px}header p{margin:4px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:14px 12px 90px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}.stat,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px}.stat{padding:10px 5px;text-align:center}.stat b{display:block;color:var(--gold);font-size:17px}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.tab,button{border:1px solid var(--line);background:#203b38;color:#eef6eb;border-radius:11px;padding:12px 9px;font-weight:650;font-size:14px;cursor:pointer}.tab.active,button.primary{background:#527f5e;border-color:#80b78b;color:white}.tab:disabled,button:disabled{opacity:.45;cursor:not-allowed}
+.panel{padding:15px;margin-bottom:12px}.panel h2{font-size:18px;margin:0 0 10px;color:var(--green)}.scene{height:150px;border-radius:12px;margin:8px 0 12px;display:grid;place-items:center;text-align:center;background:linear-gradient(#8db6a0 0%,#4c807b 37%,#22545a 38%,#12363b 100%);border:1px solid #47736a;overflow:hidden;position:relative}.scene:before{content:"";position:absolute;inset:45% -20% auto;height:70px;background:repeating-linear-gradient(175deg,transparent 0 12px,#8db9a455 13px 15px);animation:wave 4s linear infinite}.scene .emoji{font-size:52px;z-index:1;filter:drop-shadow(0 3px 4px #16302b)}.scene .caption{position:absolute;bottom:9px;z-index:1;font-size:12px;color:#e5f4e7;text-shadow:0 1px 3px #102a2a}
+@keyframes wave{to{transform:translateX(40px)}}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.status{background:#0d2021;border:1px solid var(--line);padding:11px;border-radius:10px;margin:10px 0;color:var(--muted);min-height:44px}.bar{height:8px;border-radius:9px;background:#0a1718;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--green);width:0%;transition:width .2s}
+.rowitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #31504a88}.rowitem:last-child{border:0}.fishicon{font-size:28px;width:38px;text-align:center}.grow{flex:1;min-width:0}.grow b{display:block}.small{font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:22px 8px}.price{color:var(--gold);font-weight:700;white-space:nowrap}.shopgrid{display:grid;gap:9px}.shopitem{background:#102223;border:1px solid var(--line);border-radius:11px;padding:11px;display:flex;align-items:center;gap:9px}.shopitem button{padding:9px 11px}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.hidden{display:none!important}.catch{font-size:18px;color:var(--gold);font-weight:750}.footer{text-align:center;color:#718d85;font-size:11px;padding:18px}
+@media(max-width:390px){.stat b{font-size:15px}.stat span{font-size:10px}.tab{font-size:12px;padding:11px 5px}}
+</style>
+</head>
+<body>
+<header><h1>🎣 FishingCamp</h1><p>Твой рыбацкий лагерь · сезон открыт</p></header>
+<main>
+<section class="stats">
+ <div class="stat"><b id="level">1</b><span>Уровень</span></div>
+ <div class="stat"><b id="xp">0/100</b><span>Опыт</span></div>
+ <div class="stat"><b id="coins">100</b><span>Монеты</span></div>
+ <div class="stat"><b id="total">0</b><span>Уловов</span></div>
+</section>
+<div class="bar"><i id="xpbar"></i></div>
+<nav class="tabs">
+ <button class="tab active" data-tab="fishing">🎣 Рыбалка</button>
+ <button class="tab" data-tab="inventory">🎒 Садок</button>
+ <button class="tab" data-tab="shop">🛒 Магазин</button>
+</nav>
+<section id="fishing" class="view">
+ <div class="panel">
+  <h2>Тихий берег</h2>
+  <div class="scene"><div class="emoji" id="sceneEmoji">🌅</div><div class="caption" id="sceneCaption">Утро у воды. Самое время закинуть удочку.</div></div>
+  <div class="small">Текущая снасть: <b id="gearName">Простая удочка</b></div>
+  <div class="status" id="fishStatus" aria-live="polite">Нажми «Закинуть удочку», чтобы начать рыбалку.</div>
+  <div class="bar"><i id="fishbar"></i></div>
+  <div class="actions">
+   <button class="primary" id="castBtn">🎣 Закинуть удочку</button>
+   <button id="reelBtn" disabled>🪝 Подсечь!</button>
+  </div>
+  <p class="notice">Когда появится поклёвка, нажми «Подсечь!». Не пропусти момент.</p>
+ </div>
+ <div class="panel"><h2>Последний улов</h2><div id="lastCatch" class="empty">Пока ничего не поймано. Удачи!</div></div>
+</section>
+<section id="inventory" class="view hidden">
+ <div class="panel"><h2>Твой садок</h2><div class="small" id="inventorySummary">0 рыб</div><div id="inventoryList" class="empty">Садок пока пуст.</div><button class="primary" id="sellBtn" style="width:100%;margin-top:10px" disabled>💰 Продать весь улов</button></div>
+ <div class="panel"><h2>Рекорд</h2><div id="record" class="empty">Самая крупная рыба: пока нет</div></div>
+</section>
+<section id="shop" class="view hidden">
+ <div class="panel"><h2>Магазин снастей</h2><div class="small">Улучшай снасти — с хорошей удочкой редкая рыба клюёт чаще.</div><div id="shopList" class="shopgrid"></div></div>
+</section>
+<div class="footer">FishingCamp · прогресс сохраняется на этом устройстве</div>
+</main>
+<script>
+const FISH=[
+{name:"Карась",min:.1,max:1.5,price:12,emoji:"🐟",chance:22},
+{name:"Окунь",min:.1,max:2,price:18,emoji:"🐠",chance:18},
+{name:"Лещ",min:.3,max:4,price:20,emoji:"🐟",chance:14},
+{name:"Щука",min:1,max:12,price:32,emoji:"🐊",chance:10},
+{name:"Карп",min:1,max:20,price:28,emoji:"🐟",chance:12},
+{name:"Амур",min:2,max:25,price:34,emoji:"🐟",chance:8},
+{name:"Сом",min:2,max:30,price:40,emoji:"🐡",chance:6},
+{name:"Стерлядь",min:1,max:8,price:55,emoji:"🐟",chance:4},
+{name:"Сазан",min:1,max:25,price:38,emoji:"🐟",chance:3},
+{name:"Судак",min:1,max:12,price:48,emoji:"🐠",chance:2},
+{name:"Осётр",min:5,max:50,price:85,emoji:"🐟",chance:1}
+];
+const GEARS=[
+{name:"Простая удочка",cost:0,bonus:0,desc:"Стартовая снасть"},
+{name:"Удочка с катушкой",cost:250,bonus:8,desc:"+8% к шансу редкой рыбы"},
+{name:"Карповый комплект",cost:800,bonus:18,desc:"+18% к шансу редкой рыбы"},
+{name:"Мощный спиннинг",cost:1800,bonus:30,desc:"+30% к шансу редкой рыбы"},
+{name:"Профессиональный комплект",cost:4200,bonus:45,desc:"+45% к шансу редкой рыбы"}
+];
+const fresh=()=>({level:1,xp:0,coins:100,total:0,biggest:0,biggestName:"",inventory:[],gear:0,owned:[0]});
+let data;try{data={...fresh(),...JSON.parse(localStorage.getItem("fishingcamp_save")||"{}")}}catch(e){data=fresh()}
+let phase="idle",timer=null,barTimer=null,progress=0,activeFish=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("fishingcamp_save",JSON.stringify(data));render()}
+function fmt(n){return Number(n).toFixed(1)}
+function render(){
+ $("level").textContent=data.level;$("xp").textContent=data.xp+"/"+(data.level*100);$("coins").textContent=data.coins;$("total").textContent=data.total;
+ $("xpbar").style.width=(data.xp/(data.level*100)*100)+"%";$("gearName").textContent=GEARS[data.gear].name;
+ const count=data.inventory.reduce((s,x)=>s+x.qty,0);$("inventorySummary").textContent=count+" рыб в садке";
+ $("inventoryList").innerHTML=count?data.inventory.map((x,i)=>'<div class="rowitem"><div class="fishicon">'+x.emoji+'</div><div class="grow"><b>'+x.name+' × '+x.qty+'</b><div class="small">Общий вес: '+fmt(x.weight)+' кг · цена за кг: '+x.price+'</div></div><div class="price">'+Math.round(x.weight*x.price)+' 🪙</div></div>').join(""):'<div class="empty">Садок пока пуст.</div>';
+ $("sellBtn").disabled=!count;
+ $("record").textContent=data.biggest?data.biggestName+" — "+fmt(data.biggest)+" кг":"Самая крупная рыба: пока нет";
+ $("shopList").innerHTML=GEARS.map((g,i)=>'<div class="shopitem"><div class="grow"><b>'+g.name+'</b><div class="small">'+g.desc+'</div><div class="price">'+(g.cost?g.cost+" 🪙":"Бесплатно")+'</div></div><button '+(data.owned.includes(i)?"disabled":data.coins<g.cost?"disabled":"")+' data-buy="'+i+'">'+(data.owned.includes(i)?(data.gear===i?"Надета":"Куплено"):"Купить")+'</button></div>').join("");
+ document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(Number(b.dataset.buy)));
+}
+function status(t){$("fishStatus").textContent=t}
+function stop(){clearTimeout(timer);clearInterval(barTimer);timer=null;barTimer=null}
+function cast(){
+ if(phase!=="idle")return;phase="waiting";progress=0;$("fishbar").style.width="0%";$("castBtn").disabled=true;$("reelBtn").disabled=true;
+ $("sceneEmoji").textContent="🎣";$("sceneCaption").textContent="Поплавок качается на воде…";status("Ждём поклёвку… Смотри внимательно!");
+ timer=setTimeout(()=>{if(phase!=="waiting")return;phase="bite";$("sceneEmoji").textContent="❗";$("sceneCaption").textContent="ПОКЛЁВКА!";status("Есть поклёвка! Быстро нажми «Подсечь!»");$("reelBtn").disabled=false;let left=100;barTimer=setInterval(()=>{left-=5;$("fishbar").style.width=left+"%";if(left<=0){stop();phase="idle";$("castBtn").disabled=false;$("reelBtn").disabled=true;status("Рыба сорвалась. Попробуй ещё раз!");$("sceneEmoji").textContent="🌊";$("sceneCaption").textContent="Вода снова спокойна."; }},120)},3500+Math.random()*4500);
+}
+function chooseFish(){
+ const bonus=GEARS[data.gear].bonus;
+ const weighted=FISH.map((f,i)=>({f,w:f.chance*(i>5?1+bonus/30:1)}));
+ let total=weighted.reduce((s,x)=>s+x.w,0),r=Math.random()*total;
+ for(const x of weighted){r-=x.w;if(r<=0)return x.f}return FISH[0];
+}
+function reel(){
+ if(phase!=="bite")return;stop();phase="idle";$("castBtn").disabled=false;$("reelBtn").disabled=true;
+ const f=chooseFish(),weight=+(f.min+Math.random()*(f.max-f.min)).toFixed(2),xp=20+Math.round(weight*2);
+ let item=data.inventory.find(x=>x.name===f.name);
+ if(item){item.qty++;item.weight=+(item.weight+weight).toFixed(2)}else data.inventory.push({name:f.name,emoji:f.emoji,qty:1,weight,price:f.price});
+ data.total++;if(weight>data.biggest){data.biggest=weight;data.biggestName=f.name}
+ data.xp+=xp;while(data.xp>=data.level*100){data.xp-=data.level*100;data.level++;data.coins+=100;status("Новый уровень! Бонус: 100 монет.");}
+ const earned=Math.round(weight*f.price);
+ $("lastCatch").innerHTML='<div class="catch">'+f.emoji+' '+f.name+'</div><p>Вес: <b>'+fmt(weight)+' кг</b></p><p>Стоимость: <span class="price">'+earned+' 🪙</span></p><div class="small">Получено опыта: +'+xp+' XP</div>';
+ $("sceneEmoji").textContent=f.emoji;$("sceneCaption").textContent="Отличный улов!";
+ $("fishbar").style.width="100%";status("Поймана рыба: "+f.name+"! Она отправлена в садок.");save();
+}
+function buy(i){const g=GEARS[i];if(data.owned.includes(i)||data.coins<g.cost)return;data.coins-=g.cost;data.owned.push(i);data.gear=i;status("Куплено: "+g.name+". Снасть экипирована.");save()}
+$("castBtn").onclick=cast;$("reelBtn").onclick=reel;
+$("sellBtn").onclick=()=>{const count=data.inventory.reduce((s,x)=>s+x.qty,0);if(!count)return;const money=data.inventory.reduce((s,x)=>s+Math.round(x.weight*x.price),0);data.coins+=money;data.inventory=[];status("Весь улов продан! Получено "+money+" монет.");save()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));});
+render();
+</script>
+</body></html>
