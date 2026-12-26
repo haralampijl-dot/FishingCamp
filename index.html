@@ -11,7 +11,7 @@
 header{padding:18px 16px 12px;text-align:center;background:#0b191bdc;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
 h1{font-size:24px;margin:0;color:var(--green);letter-spacing:.5px}header p{margin:4px 0 0;color:var(--muted);font-size:12px}
 main{max-width:760px;margin:auto;padding:14px 12px 90px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}.stat,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px}.stat{padding:10px 5px;text-align:center}.stat b{display:block;color:var(--gold);font-size:17px}.stat span{font-size:11px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.tab,button{border:1px solid var(--line);background:#203b38;color:#eef6eb;border-radius:11px;padding:12px 9px;font-weight:650;font-size:14px;cursor:pointer}.tab.active,button.primary{background:#527f5e;border-color:#80b78b;color:white}.tab:disabled,button:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.tab,button{border:1px solid var(--line);background:#203b38;color:#eef6eb;border-radius:11px;padding:12px 9px;font-weight:650;font-size:14px;cursor:pointer}.tab.active,button.primary{background:#527f5e;border-color:#80b78b;color:white}.tab:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 .panel{padding:15px;margin-bottom:12px}.panel h2{font-size:18px;margin:0 0 10px;color:var(--green)}.scene{height:150px;border-radius:12px;margin:8px 0 12px;display:grid;place-items:center;text-align:center;background:linear-gradient(#8db6a0 0%,#4c807b 37%,#22545a 38%,#12363b 100%);border:1px solid #47736a;overflow:hidden;position:relative}.scene:before{content:"";position:absolute;inset:45% -20% auto;height:70px;background:repeating-linear-gradient(175deg,transparent 0 12px,#8db9a455 13px 15px);animation:wave 4s linear infinite}.scene .emoji{font-size:52px;z-index:1;filter:drop-shadow(0 3px 4px #16302b)}.scene .caption{position:absolute;bottom:9px;z-index:1;font-size:12px;color:#e5f4e7;text-shadow:0 1px 3px #102a2a}
 @keyframes wave{to{transform:translateX(40px)}}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.status{background:#0d2021;border:1px solid var(--line);padding:11px;border-radius:10px;margin:10px 0;color:var(--muted);min-height:44px}.bar{height:8px;border-radius:9px;background:#0a1718;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--green);width:0%;transition:width .2s}
 .rowitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #31504a88}.rowitem:last-child{border:0}.fishicon{font-size:28px;width:38px;text-align:center}.grow{flex:1;min-width:0}.grow b{display:block}.small{font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:22px 8px}.price{color:var(--gold);font-weight:700;white-space:nowrap}.shopgrid{display:grid;gap:9px}.shopitem{background:#102223;border:1px solid var(--line);border-radius:11px;padding:11px;display:flex;align-items:center;gap:9px}.shopitem button{padding:9px 11px}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
@@ -33,6 +33,7 @@ main{max-width:760px;margin:auto;padding:14px 12px 90px}.stats{display:grid;grid
  <button class="tab active" data-tab="fishing">🎣 Рыбалка</button>
  <button class="tab" data-tab="inventory">🎒 Садок</button>
  <button class="tab" data-tab="shop">🛒 Магазин</button>
+ <button class="tab" data-tab="donate">🎁 Донат</button>
 </nav>
 <section id="fishing" class="view">
  <div class="panel">
@@ -55,6 +56,20 @@ main{max-width:760px;margin:auto;padding:14px 12px 90px}.stats{display:grid;grid
 </section>
 <section id="shop" class="view hidden">
  <div class="panel"><h2>Магазин снастей</h2><div class="small">Улучшай снасти — с хорошей удочкой редкая рыба клюёт чаще.</div><div id="shopList" class="shopgrid"></div></div>
+</section>
+<section id="donate" class="view hidden">
+ <div class="panel">
+  <h2>🎁 Поддержать FishingCamp</h2>
+  <p class="small">Выбери награду и создай заявку в официальном Telegram-боте.</p>
+  <a href="https://t.me/Donatefishingcamp_bot" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;background:#527f5e;border:1px solid #80b78b;color:white;border-radius:11px;padding:13px;font-weight:700">💳 Открыть @Donatefishingcamp_bot</a>
+  <p class="notice">После подтверждения заявки бот выдаст промокод. Введи его ниже, чтобы запросить награду в игре.</p>
+ </div>
+ <div class="panel">
+  <h2>🎟️ Активировать промокод</h2>
+  <input id="promoInput" type="text" maxlength="40" autocomplete="off" placeholder="Например, FC-XXXXXXXXXXXX" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0d2021;color:#fff;font-size:16px;text-transform:uppercase">
+  <button class="primary" id="promoBtn" style="width:100%;margin-top:10px">Активировать промокод</button>
+  <div class="status" id="promoStatus" aria-live="polite">Введи полученный в боте промокод.</div>
+ </div>
 </section>
 <div class="footer">FishingCamp · прогресс сохраняется на этом устройстве</div>
 </main>
@@ -122,6 +137,23 @@ function reel(){
 }
 function buy(i){const g=GEARS[i];if(data.owned.includes(i)||data.coins<g.cost)return;data.coins-=g.cost;data.owned.push(i);data.gear=i;status("Куплено: "+g.name+". Снасть экипирована.");save()}
 $("castBtn").onclick=cast;$("reelBtn").onclick=reel;
+$("promoBtn").onclick=async()=>{
+ const code=$("promoInput").value.trim().toUpperCase();
+ if(!code){$("promoStatus").textContent="Сначала введи промокод.";return}
+ $("promoBtn").disabled=true;$("promoStatus").textContent="Проверяем промокод…";
+ try{
+  const response=await fetch("https://bitter-art-0c1b.haralampijl.workers.dev/api/redeem",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({code})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.message||"Промокод не принят.");
+  $("promoStatus").textContent=result.message||"Промокод активирован!";
+  $("promoInput").value="";
+ }catch(error){
+  $("promoStatus").textContent=error.message||"Не удалось проверить промокод. Попробуй позже.";
+ }finally{$("promoBtn").disabled=false}
+};
 $("sellBtn").onclick=()=>{const count=data.inventory.reduce((s,x)=>s+x.qty,0);if(!count)return;const money=data.inventory.reduce((s,x)=>s+Math.round(x.weight*x.price),0);data.coins+=money;data.inventory=[];status("Весь улов продан! Получено "+money+" монет.");save()};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));});
 render();
